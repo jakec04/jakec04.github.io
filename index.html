@@ -41,601 +41,1263 @@
         ]
     }
     </script>
-
-    <script>document.documentElement.classList.add('js');</script>
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
     <style>
-        /* ═══════════ TOKENS ═══════════
-           Bright and flat: white page, navy ink, solid color fills, no shadows
-           or gradients. Each project gets its own color, used for its tile up
-           top and its case study below, so the two read as one thing.      */
         :root {
-            --ink:    #172152;
-            --ink-2:  #4A5274;
-            --paper:  #FFFFFF;
-            --rule:   #E2E6F0;
+            /* The desk, and three folders cut from the same manila stock.
+               Closed tabs sit behind the open folder, so they're a shade
+               darker. --folder-edge is the folder's thickness.          */
+            --desk: #E3E5E4;
+            --folder: #EFE9DC;
+            --folder-shade: #E2DBCB;
+            --folder-edge: #CCC3B0;
+            --paper: #FBFAF6;
+            --bg-canvas: var(--paper);
 
-            --pink:   #F57DB4;  --pink-t:   #FFE8F2;
-            --yellow: #FFC93C;  --yellow-t: #FFF4D3;
-            --blue:   #1E90E6;  --blue-t:   #E2F0FC;
-            --green:  #22A65E;  --green-t:  #DFF4E8;
+            --text-main: #111111;
+            /* Darkened both so small type passes WCAG AA (4.5:1) on every folder color */
+            --text-sec: #3F3F3F;
+            --text-ter: #575757;
 
-            --t-xs: 13px;
-            --t-s:  15px;
-            --t-m:  17px;
-            --t-l:  23px;
+            --border: rgba(17, 17, 17, 0.7);
+            --hair: rgba(17, 17, 17, 0.12);
 
-            --s1: 4px; --s2: 8px; --s3: 16px; --s4: 24px; --s5: 40px; --s6: 64px; --s7: 104px;
+            --radius-tab: 10px;
+            --radius-card: 4px;
 
-            --r-big: 28px;
-            --r-mid: 14px;
-            --r-pill: 999px;
+            --xs: 8px; --s: 16px; --m: 24px; --l: 32px; --xl: 48px;
 
-            --font: 'Gabarito', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+            --sans: 'Libre Franklin', 'Franklin Gothic', 'Helvetica Neue', Helvetica, sans-serif;
+            --mono: 'Courier Prime', 'Courier New', monospace;
+            --typed: 'Courier Prime', 'Courier New', monospace;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; scroll-padding-top: var(--s4); }
 
         body {
-            background: var(--paper);
-            color: var(--ink);
-            font-family: var(--font);
-            font-size: var(--t-m);
-            line-height: 1.55;
+            background: var(--desk);
+            color: var(--text-main);
+            font-family: var(--sans);
+            min-height: 100vh;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding: var(--l);
             -webkit-font-smoothing: antialiased;
         }
 
-        a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 2px; }
-        :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+        a { color: var(--text-main); }
 
-        .page { max-width: 1200px; margin: 0 auto; padding: 0 var(--s5); }
-
-        /* Color sets: --c is the fill, --t its tint, --on the text that sits on --c */
-        .c-pink   { --c: var(--pink);   --t: var(--pink-t);   --on: var(--ink); }
-        .c-yellow { --c: var(--yellow); --t: var(--yellow-t); --on: var(--ink); }
-        .c-blue   { --c: var(--blue);   --t: var(--blue-t);   --on: var(--ink); }
-        .c-green  { --c: var(--green);  --t: var(--green-t);  --on: var(--ink); }
-
-        /* ═══════════ TOP BAR ═══════════
-           Name and sections read as one group on the left; the open section
-           is ink and heavier, the others quieter. Contact sits on the right
-           as icons, the lowest level.                                       */
-        .topbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: var(--s3);
-            padding: var(--s4) 0;
-        }
-        .topbar-main { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
-        .home-link { text-decoration: none; font-weight: 900; font-size: 20px; letter-spacing: -0.01em; }
-        .topbar-rule { width: 2px; height: 22px; background: var(--rule); border-radius: 1px; }
-        .views-nav { display: flex; gap: 22px; }
-        .views-nav a {
-            font-size: var(--t-m);
-            font-weight: 600;
-            color: var(--ink-2);
-            text-decoration: none;
-            white-space: nowrap;
-            padding: 6px 0;
-        }
-        .views-nav a:hover { color: var(--ink); }
-        .views-nav a[aria-current="page"] { color: var(--ink); font-weight: 800; }
-        .contact-nav { display: flex; align-items: center; gap: 4px; }
-        .contact-nav a {
-            display: grid;
-            place-items: center;
-            width: 40px; height: 40px;
-            border-radius: 50%;
-            color: var(--ink-2);
-        }
-        .contact-nav a:hover { color: var(--ink); background: #EEF1F7; }
-        .contact-nav svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-
-        /* ═══════════ VIEWS ═══════════
-           Home, case studies and resume are separate views, picked by the URL
-           hash (#work, #resume, #case-whatsapp...). Without JS, all three
-           show in a row and the anchors still work.                         */
-        .js .view { display: none; }
-        .js .view.active { display: block; animation: open 0.2s ease both; }
-        @keyframes open { from { opacity: 0; } }
-        .view > .section:first-child { padding-top: var(--s5); }
-
-        .more-links { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); margin-top: var(--s4); font-weight: 700; }
-        .more-links a { text-decoration-color: var(--pink); text-decoration-thickness: 3px; }
-
-        /* ═══════════ HERO ═══════════ */
-        .hero { padding: var(--s5) 0 var(--s4); }
-        .hero h1 {
-            font-size: clamp(72px, 13vw, 168px);
-            font-weight: 900;
-            line-height: 0.85;
-            letter-spacing: -0.035em;
-            margin-bottom: var(--s5);
-        }
-        .hero-cols {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: var(--s5);
-            align-items: start;
-        }
-        .hero-lede {
-            font-size: clamp(24px, 2.6vw, 31px);
-            font-weight: 600;
-            line-height: 1.25;
-            letter-spacing: -0.01em;
-            max-width: 22ch;
-        }
-        .hero-detail p { color: var(--ink-2); max-width: 58ch; }
-        .hero-detail p + p { margin-top: var(--s3); }
-        .hero-detail strong { color: var(--ink); font-weight: 600; }
-
-        .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); margin-top: var(--s4); }
-        .btn {
-            display: inline-block;
-            font: 700 var(--t-s)/1 var(--font);
-            text-decoration: none;
-            padding: 14px 24px;
-            border-radius: var(--r-pill);
-            border: 2.5px solid var(--ink);
-            color: var(--ink);
-            background: transparent;
-            white-space: nowrap;
-        }
-        .btn:hover { background: var(--yellow-t); }
-        .btn-solid { background: var(--ink); color: var(--paper); }
-        .btn-solid:hover { background: var(--yellow); color: var(--ink); }
-        .note { color: var(--ink-2); font-size: var(--t-s); }
-
-        /* ═══════════ WORK TILES ═══════════
-           The hero's centerpiece: each project as a solid block of color,
-           led by what it moved. Each one jumps to its case study.          */
-        .tiles {
-            display: grid;
-            grid-template-columns: repeat(12, 1fr);
-            gap: var(--s3);
-            margin-top: var(--s6);
-        }
-        .tile {
-            grid-column: span 5;
+        .app-window {
+            width: 100%;
+            max-width: 1320px;
+            min-height: 92vh;
             display: flex;
             flex-direction: column;
-            min-height: 300px;
-            padding: 26px 32px 32px;
-            background: var(--c);
-            color: var(--on);
-            border-radius: var(--r-big);
+        }
+
+        /* ═══════════ TOP BAR ═══════════ */
+        .top-bar {
+            display: flex;
+            justify-content: flex-end;
+            gap: var(--s);
+            padding: 0 var(--m) var(--s);
+            font-family: var(--mono);
+            font-size: 12px;
+        }
+        .top-bar a {
             text-decoration: none;
-            transition: transform 0.18s ease;
+            color: var(--text-sec);
+            transition: color 0.2s;
         }
-        .tile-wide { grid-column: span 7; }
-        .tile:hover { transform: translateY(-4px); }
-        .tile:hover .tile-name { text-decoration: underline; }
-        .tile-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: var(--s3);
-            font-size: var(--t-s);
-            font-weight: 700;
-        }
-        .tile-outlet {
-            background: var(--paper);
-            color: var(--ink);
-            padding: 5px 13px;
-            border-radius: var(--r-pill);
-        }
-        .tile-big {
-            margin-top: auto;
-            padding-top: var(--s5);
-            font-size: clamp(30px, 3.4vw, 46px);
-            font-weight: 800;
-            line-height: 1.02;
-            letter-spacing: -0.025em;
-            max-width: 15ch;
-        }
-        .tile-name { margin-top: 14px; font-weight: 600; }
+        .top-bar a:hover { color: var(--text-main); }
 
-        /* One orchestrated moment: the tiles rise in on load */
-        html.js:not(.seen) .tile { animation: rise 0.55s cubic-bezier(.2, .8, .3, 1) backwards; animation-delay: calc(var(--i) * 80ms + 0.1s); }
-        @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
-
-        /* ═══════════ SECTIONS ═══════════ */
-        .section { padding: var(--s7) 0 0; }
-        .section-head {
+        /* ═══════════ TABS ═══════════ */
+        /* Each tab belongs to a folder. The open tab is taller and takes its
+           folder's color; closed tabs are shorter and gray.              */
+        .tabs-container {
             display: flex;
-            justify-content: space-between;
             align-items: flex-end;
-            flex-wrap: wrap;
-            gap: var(--s3);
-            margin-bottom: var(--s5);
+            gap: 6px;
+            padding-left: 24px;
+            height: 54px;
+            position: relative;
+            z-index: 10;
         }
-        .section-head h2 {
-            font-size: clamp(44px, 6vw, 72px);
-            font-weight: 900;
-            line-height: 0.9;
-            letter-spacing: -0.03em;
-        }
-        .section-head p { color: var(--ink-2); max-width: 44ch; }
 
-        /* ═══════════ CASE STUDIES ═══════════
-           Each case sits in its project's tint: the story on the left,
-           the detail on the right.                                          */
-        .case {
-            background: var(--t);
-            border-radius: var(--r-big);
-            padding: var(--s5);
-            display: grid;
-            grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-            gap: var(--s5);
+        .tab {
+            appearance: none;
+            border: none;
+            padding: 6px 22px;
+            color: var(--text-main);
+            background: var(--folder-shade);
+            border-radius: var(--radius-tab) var(--radius-tab) 0 0;
+            cursor: pointer;
+            position: relative;
+            min-width: 132px;
+            text-align: center;
+            transition: transform 0.2s ease;
+            user-select: none;
         }
-        .case + .case { margin-top: var(--s4); }
+        .tab.active { background: var(--folder); padding-top: 10px; padding-bottom: 10px; }
+        .tab:hover:not(.active) { transform: translateY(-2px); }
+        .tab:focus-visible {
+            outline: 2px solid var(--text-main);
+            outline-offset: -4px;
+        }
+        /* The open tab curves out into its folder at the base */
+        .tab.active::before,
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            width: var(--radius-tab);
+            height: var(--radius-tab);
+        }
+        .tab.active::before { left: calc(var(--radius-tab) * -1); background: radial-gradient(circle at 0 0, transparent var(--radius-tab), var(--folder) calc(var(--radius-tab) + 0.5px)); }
+        .tab.active::after  { right: calc(var(--radius-tab) * -1); background: radial-gradient(circle at 100% 0, transparent var(--radius-tab), var(--folder) calc(var(--radius-tab) + 0.5px)); }
 
-        .case-side { align-self: start; position: sticky; top: var(--s4); }
-        .outlet {
+        /* The typed label stuck on each tab */
+        .tab-label {
             display: inline-block;
-            background: var(--c);
-            color: var(--on);
-            font-size: var(--t-s);
-            font-weight: 700;
-            padding: 5px 13px;
-            border-radius: var(--r-pill);
+            background: var(--paper);
+            border: 1px solid var(--hair);
+            padding: 2px 12px;
+            font-family: var(--typed);
+            font-size: 15px;
+            line-height: 1.3;
         }
-        .case h3 {
-            font-size: clamp(32px, 3.6vw, 46px);
-            font-weight: 900;
-            line-height: 0.98;
-            letter-spacing: -0.025em;
-            margin: var(--s3) 0 var(--s2);
-        }
-        .case-meta { color: var(--ink-2); font-size: var(--t-s); }
+        .tab.active .tab-label { font-weight: 700; }
 
-        .case-image {
-            margin-top: var(--s4);
-            border-radius: var(--r-mid);
+        /* ═══════════ FOLDERS ═══════════ */
+        .folder-stack {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .app-body {
+            background: var(--folder);
+            flex: 1;
+            border-radius: var(--radius-tab);
+            box-shadow: 0 1px 0 var(--folder-edge), 0 3px 6px rgba(0, 0, 0, 0.06);
+            position: relative;
+            z-index: 5;
             overflow: hidden;
-            aspect-ratio: 16 / 9;
-            background: var(--paper);
         }
-        .case-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-        .stats { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s5); margin-top: var(--s4); }
-        .stat-value { display: block; font-size: 52px; font-weight: 900; line-height: 0.95; letter-spacing: -0.03em; }
-        .stat-label { display: block; font-size: var(--t-s); color: var(--ink-2); max-width: 20ch; margin-top: var(--s1); }
+        .panel { display: none; }
+        .panel.active { display: flex; flex-direction: column; }
 
-        .case-sec + .case-sec { margin-top: var(--s4); padding-top: var(--s4); border-top: 2.5px solid var(--c); }
-        .case-sec h4 { font-size: var(--t-l); font-weight: 800; line-height: 1.2; margin-bottom: var(--s2); }
-        .case-sec p + p { margin-top: var(--s3); }
-        .case-sec ul { padding-left: 1.1em; }
-        .case-sec ul li { padding: 3px 0; }
-        .case-sec ul li::marker { color: var(--ink-2); }
-
-        .link-card {
-            display: block;
-            margin-top: var(--s4);
-            padding: var(--s3) var(--s4);
-            background: var(--paper);
-            border: 2.5px solid var(--ink);
-            border-radius: var(--r-mid);
-            text-decoration: none;
+        .scroll-area {
+            flex: 1;
+            overflow-y: auto;
         }
-        .link-card:hover { background: var(--c); color: var(--on); }
-        .link-card:hover small { color: inherit; }
-        .link-card small { display: block; font-size: var(--t-xs); color: var(--ink-2); margin-bottom: 2px; }
-        .link-card span { font-weight: 700; }
 
-        .case-links { display: flex; flex-wrap: wrap; gap: var(--s4); margin-top: var(--s3); font-weight: 700; }
-
-        .insta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s2); }
-        .insta-grid a {
-            display: block;
-            aspect-ratio: 1;
-            border-radius: var(--r-mid);
-            overflow: hidden;
-            background: var(--paper);
+        /* ═══════════ SHARED SECTION STYLES ═══════════ */
+        .content-col {
+            max-width: 740px;
+            padding: var(--xl) var(--l) var(--l);
         }
-        .insta-grid img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-        /* ═══════════ REPORTING + NEWSLETTERS ═══════════ */
-        .split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s6); }
-        .split h2 { font-size: 40px; font-weight: 900; line-height: 1; letter-spacing: -0.02em; }
-        .split-intro { color: var(--ink-2); margin: var(--s2) 0 var(--s3); }
-        .list { list-style: none; }
-        .list li { border-top: 2px solid var(--ink); }
-        .list li:last-child { border-bottom: 2px solid var(--ink); }
-        .list a {
+        .sec { margin-bottom: var(--xl); }
+
+        .sec-head {
             display: flex;
             justify-content: space-between;
             align-items: baseline;
-            gap: var(--s3);
-            padding: 14px 0;
-            text-decoration: none;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: var(--xs);
+            margin-bottom: var(--m);
         }
-        .list a:hover .list-title { text-decoration: underline; }
-        .list-title { font-weight: 700; line-height: 1.3; }
-        .list-src { display: block; font-size: var(--t-xs); color: var(--ink-2); margin-top: 3px; font-weight: 400; }
-        .list-date { font-size: var(--t-xs); color: var(--ink-2); white-space: nowrap; }
+        .sec-title {
+            font-size: 15px;
+            font-weight: 500;
+            letter-spacing: -0.005em;
+        }
+        .sec-count {
+            font-family: var(--mono);
+            font-size: 13px;
+            color: var(--text-ter);
+        }
 
-        /* ═══════════ RESUME ═══════════ */
-        .resume-grid {
+        .meta-label {
+            font-family: var(--mono);
+            font-size: 12px;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+            color: var(--text-ter);
+            margin-bottom: 4px;
+        }
+
+        /* ═══════════ HOME PANEL ═══════════ */
+        .home-wrap { padding: var(--xl) var(--l) var(--l); max-width: 1240px; }
+
+        .home-top {
             display: grid;
-            grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-            gap: var(--s6);
+            grid-template-columns: 1.4fr 1fr;
+            gap: var(--xl);
+            padding-bottom: var(--xl);
+            border-bottom: 1px solid var(--border);
+            margin-bottom: var(--xl);
             align-items: start;
         }
-        .col-head { font-size: 28px; font-weight: 900; letter-spacing: -0.02em; margin-bottom: var(--s4); }
-        .col-block { margin-top: var(--s6); }
 
-        .job { padding: var(--s4) 0; border-top: 2px solid var(--ink); }
-        .job:first-child { padding-top: 0; border-top: none; }
-        .job-title { font-size: var(--t-l); font-weight: 800; line-height: 1.2; }
-        .job-meta { color: var(--ink-2); font-size: var(--t-s); margin: 2px 0 var(--s2); }
-        .job ul { padding-left: 1.1em; font-size: var(--t-s); }
-        .job li { padding: 3px 0; }
-        .job li::marker { color: var(--ink-2); }
+        .hero-area { max-width: 620px; }
 
-        .resume-side { display: flex; flex-direction: column; gap: var(--s4); }
-        .panel {
-            background: var(--t, var(--yellow-t));
-            border-radius: var(--r-big);
-            padding: var(--s4) var(--s4) var(--s3);
+        .home-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--xl);
         }
-        .panel h3 { font-size: 24px; font-weight: 900; letter-spacing: -0.015em; margin-bottom: var(--s2); }
-        .panel-row { padding: 12px 0; border-top: 2px solid rgba(23, 33, 82, 0.12); font-size: var(--t-s); }
-        .panel-row:first-of-type { border-top: none; }
-        .panel-row strong { display: block; font-weight: 700; }
-        .panel-row span, .panel-row p { color: var(--ink-2); }
-        .panel-row ul { list-style: none; }
-        .panel-row li { padding: 1px 0; }
-        .panel-row .hm { color: var(--ink-2); }
 
-        .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--s4); }
-        .skills div { padding: 12px 0; border-top: 2px solid rgba(23, 33, 82, 0.12); font-size: var(--t-s); }
-        .skills div:nth-child(-n+2) { border-top: none; }
-        .skills dt { font-weight: 700; }
-        .skills dd { color: var(--ink-2); }
-
-        .projects .entry { padding: var(--s3) 0; border-top: 2px solid var(--ink); font-size: var(--t-s); }
-        .projects .entry:last-child { border-bottom: 2px solid var(--ink); }
-        .entry-title { font-weight: 800; font-size: var(--t-m); }
-        .entry-stack { font-weight: 500; color: var(--ink-2); }
-        .entry-sub { color: var(--ink-2); margin-top: 2px; }
-        .entry-sub a { color: var(--ink); font-weight: 600; }
-
-        /* ═══════════ CLOSING BAND ═══════════ */
-        .next {
-            margin-top: var(--s7);
-            background: var(--ink);
-            color: var(--paper);
-            border-radius: var(--r-big) var(--r-big) 0 0;
-            padding: var(--s6) var(--s5) var(--s4);
-        }
-        .next h2 {
-            font-size: clamp(44px, 6.4vw, 88px);
-            font-weight: 900;
-            line-height: 0.92;
+        .hero-name {
+            font-size: clamp(48px, 6vw, 72px);
+            font-weight: 600;
+            line-height: 1;
             letter-spacing: -0.035em;
-            max-width: 14ch;
+            margin-bottom: var(--m);
         }
-        .next .btn { color: var(--paper); border-color: var(--paper); }
-        .next .btn:hover { background: rgba(255, 255, 255, 0.12); }
-        .next .btn-solid { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
-        .next .btn-solid:hover { background: var(--pink); border-color: var(--pink); color: var(--ink); }
-        .footer-row {
+        .hero-text {
+            font-size: 16px;
+            line-height: 1.7;
+            color: var(--text-sec);
+            margin-bottom: var(--s);
+        }
+        .hero-detail {
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text-sec);
+            margin-bottom: var(--m);
+        }
+        .hero-detail strong { color: var(--text-main); font-weight: 500; }
+
+        .hero-actions { display: flex; flex-wrap: wrap; gap: var(--s); }
+        .hero-cta {
+            display: inline-block;
+            font-family: var(--mono);
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 10px 24px;
+            transition: background 0.2s, color 0.2s;
+        }
+        .hero-cta:hover { background: var(--text-main); color: var(--bg-canvas); }
+
+        /* Featured card */
+        /* An index card set on top of the folder */
+        .featured-card {
+            background: var(--paper);
+            border: 1px solid var(--hair);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+            border-radius: var(--radius-card);
+            padding: var(--m);
+        }
+        .featured-label {
+            font-family: var(--mono);
+            font-size: 12px;
+            color: var(--text-ter);
+            margin-bottom: var(--xs);
+        }
+        .featured-title {
+            font-size: 22px;
+            font-weight: 400;
+            letter-spacing: -0.01em;
+            margin-bottom: var(--xs);
+        }
+        .featured-desc {
+            font-size: 14px;
+            line-height: 1.65;
+            color: var(--text-sec);
+            margin-bottom: var(--s);
+        }
+        .featured-link {
+            font-family: var(--mono);
+            font-size: 12px;
+            font-weight: 500;
+            text-decoration: none;
+            color: var(--text-main);
+            border-bottom: 1px solid var(--text-main);
+            padding-bottom: 1px;
+            transition: opacity 0.2s;
+        }
+        .featured-link:hover { opacity: 0.6; }
+
+        /* Entry rows */
+        .entry {
             display: flex;
             justify-content: space-between;
-            flex-wrap: wrap;
-            gap: var(--s3);
-            margin-top: var(--s6);
-            padding-top: var(--s3);
-            border-top: 2px solid rgba(255, 255, 255, 0.25);
-            font-size: var(--t-xs);
+            align-items: baseline;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--hair);
+            gap: var(--s);
         }
-        .footer-row nav { display: flex; gap: var(--s3); }
+        .entry:last-child { border-bottom: none; }
+        .entry-hed {
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1.45;
+        }
+        .entry-hed a {
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        .entry-hed a:hover { border-bottom-color: var(--text-main); }
+        .entry-meta {
+            font-family: var(--mono);
+            font-size: 13px;
+            color: var(--text-ter);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .entry-award {
+            font-family: var(--mono);
+            font-size: 13px;
+            font-style: italic;
+            color: var(--text-sec);
+            margin-top: 2px;
+        }
+
+        /* ═══════════ RESUME PANEL ═══════════ */
+        /* The resume is a sheet of paper inside its folder */
+        .resume-wrap {
+            background: var(--paper);
+            border: 1px solid var(--hair);
+            border-radius: var(--radius-card);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+            margin: var(--l);
+            padding: var(--xl) var(--l) var(--l);
+            max-width: 1240px;
+        }
+
+        .resume-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: var(--m);
+            padding-bottom: var(--m);
+            margin-bottom: var(--xl);
+            border-bottom: 1px solid var(--border);
+        }
+        .resume-header-text { max-width: 740px; }
+        .resume-header h2 {
+            font-size: 32px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 6px;
+        }
+        .resume-header p {
+            font-size: 14px;
+            color: var(--text-sec);
+        }
+        .resume-photo {
+            width: 104px;
+            height: 104px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+        .resume-download {
+            display: inline-block;
+            font-family: var(--mono);
+            font-size: 12px;
+            font-weight: 500;
+            text-decoration: none;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 8px 20px;
+            margin-top: var(--s);
+            transition: background 0.2s, color 0.2s;
+        }
+        .resume-download:hover { background: var(--text-main); color: var(--bg-canvas); }
+
+        .resume-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: var(--xl);
+            align-items: start;
+        }
+        .resume-col-right {
+            display: flex;
+            flex-direction: column;
+            gap: var(--xl);
+        }
+
+        .detail-card {
+            padding: var(--m) 0;
+            border-bottom: 1px solid var(--hair);
+        }
+        .detail-card:last-child { border-bottom: none; }
+        .detail-card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 2px;
+        }
+        .detail-card-title {
+            font-size: 16px;
+            font-weight: 500;
+        }
+        .detail-card-meta {
+            font-family: var(--mono);
+            font-size: 13px;
+            color: var(--text-ter);
+            white-space: nowrap;
+        }
+        .detail-card-org {
+            font-size: 14px;
+            color: var(--text-sec);
+            margin-bottom: var(--xs);
+        }
+        .detail-list {
+            list-style: none;
+            padding: 0;
+        }
+        .detail-list li {
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--text-sec);
+            padding: 4px 0 4px 16px;
+            position: relative;
+        }
+        .detail-list li::before {
+            content: '\2014';
+            position: absolute;
+            left: 0;
+            color: var(--text-ter);
+        }
+
+        /* Awards */
+        .awards-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--m);
+        }
+        .award-block + .award-block {
+            padding-top: var(--m);
+            border-top: 1px solid var(--hair);
+        }
+        .award-org {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: var(--xs);
+        }
+        .award-list {
+            list-style: none;
+            padding: 0;
+        }
+        .award-list li {
+            font-size: 13px;
+            color: var(--text-sec);
+            padding: 3px 0;
+        }
+        .award-hm {
+            font-family: var(--mono);
+            font-size: 12px;
+            font-style: italic;
+            color: var(--text-ter);
+        }
+
+        /* Compact entries */
+        .compact-entry {
+            padding: var(--s) 0;
+            border-bottom: 1px solid var(--hair);
+        }
+        .compact-entry:last-child { border-bottom: none; }
+        .compact-title {
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+        .compact-stack {
+            font-family: var(--mono);
+            font-size: 13px;
+            color: var(--text-ter);
+            font-weight: 400;
+        }
+        .compact-sub {
+            font-size: 13px;
+            color: var(--text-sec);
+            line-height: 1.55;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            column-gap: var(--m);
+        }
+        .skill-item {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--hair);
+        }
+        .skill-name {
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 3px;
+        }
+        .skill-detail {
+            font-size: 12px;
+            color: var(--text-sec);
+            line-height: 1.5;
+        }
+
+        /* ═══════════ WORK PANEL ═══════════ */
+        .aud-layout {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            flex: 1;
+        }
+
+        .aud-sidebar {
+            border-right: 1px solid rgba(17, 17, 17, 0.25);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .aud-sidebar-head {
+            padding: var(--m);
+            border-bottom: 1px solid var(--border);
+        }
+        .aud-sidebar-title {
+            font-size: 18px;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+        }
+        .aud-sidebar-sub {
+            font-size: 13px;
+            color: var(--text-sec);
+            line-height: 1.5;
+            margin-top: 6px;
+        }
+
+        .aud-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: var(--s) 0;
+        }
+        .aud-item {
+            appearance: none;
+            display: block;
+            width: 100%;
+            text-align: left;
+            background: none;
+            font: inherit;
+            color: inherit;
+            border: none;
+            padding: var(--s) var(--m);
+            cursor: pointer;
+            border-left: 3px solid transparent;
+            transition: background 0.15s;
+        }
+        .aud-item:hover { background: rgba(0,0,0,0.03); }
+        .aud-item:focus-visible {
+            outline: 2px solid var(--text-main);
+            outline-offset: -2px;
+        }
+        .aud-item.selected {
+            border-left-color: var(--text-main);
+            background: rgba(0,0,0,0.05);
+        }
+        .aud-item-meta {
+            font-family: var(--mono);
+            font-size: 13px;
+            color: var(--text-ter);
+            margin-bottom: 4px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .aud-item-title {
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 3px;
+        }
+        .aud-item-preview {
+            font-size: 13px;
+            color: var(--text-sec);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .aud-detail {
+            padding: var(--xl) var(--l);
+            overflow-y: auto;
+        }
+
+        .aud-detail-panel { display: none; max-width: 680px; }
+        .aud-detail-panel.active { display: block; }
+
+        .aud-detail-meta {
+            font-family: var(--mono);
+            font-size: 12px;
+            color: var(--text-ter);
+            margin-bottom: var(--xs);
+        }
+        .aud-detail-title {
+            font-size: 28px;
+            font-weight: 400;
+            letter-spacing: -0.01em;
+            margin-bottom: var(--xs);
+        }
+        .aud-detail-org {
+            font-size: 14px;
+            color: var(--text-sec);
+            margin-bottom: var(--m);
+        }
+
+        .case-section-head {
+            font-size: 15px;
+            font-weight: 500;
+            letter-spacing: -0.005em;
+            margin-bottom: var(--xs);
+            margin-top: var(--l);
+        }
+        .case-body {
+            font-size: 14px;
+            line-height: 1.65;
+            color: var(--text-sec);
+        }
+        .case-body p + p { margin-top: var(--xs); }
+        .case-list {
+            list-style: none;
+            padding: 0;
+        }
+        .case-list li {
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--text-sec);
+            padding: 4px 0 4px 16px;
+            position: relative;
+        }
+        .case-list li::before {
+            content: '\2014';
+            position: absolute;
+            left: 0;
+            color: var(--text-ter);
+        }
+
+        .stat-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--s);
+            margin-top: var(--s);
+        }
+        .stat-row-single { grid-template-columns: 1fr; }
+        .stat-row-3 { grid-template-columns: repeat(3, 1fr); }
+        .stat-row + .case-section-head { margin-top: var(--l); }
+        .stat-card {
+            padding-top: var(--s);
+            border-top: 1px solid var(--border);
+        }
+        .stat-value {
+            font-size: 44px;
+            font-weight: 600;
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            display: block;
+        }
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-sec);
+            display: block;
+            margin-top: 2px;
+        }
+
+        .case-takeaway {
+            border-left: 2px solid var(--text-main);
+            padding: 2px 0 2px var(--s);
+            margin-top: var(--l);
+            font-size: 14px;
+            line-height: 1.65;
+            color: var(--text-sec);
+            font-style: italic;
+        }
+
+        .case-image {
+            margin-top: var(--m);
+            margin-bottom: var(--xs);
+            border-radius: var(--radius-card);
+            overflow: hidden;
+            border: 1px solid var(--border);
+            aspect-ratio: 16 / 9;
+            background: rgba(17, 17, 17, 0.06);
+        }
+        .case-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .case-feature-link {
+            display: block;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-card);
+            padding: var(--m);
+            margin-top: var(--l);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+        .case-feature-link:hover { background: var(--paper); }
+        .case-feature-meta {
+            font-family: var(--mono);
+            font-size: 12px;
+            color: var(--text-ter);
+            margin-bottom: 6px;
+        }
+        .case-feature-title {
+            font-size: 18px;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            color: var(--text-main);
+            line-height: 1.4;
+        }
+
+        .case-links {
+            display: flex;
+            gap: var(--m);
+            margin-top: var(--m);
+        }
+        .case-link {
+            display: inline-block;
+            font-family: var(--mono);
+            font-size: 12px;
+            font-weight: 500;
+            text-decoration: none;
+            color: var(--text-main);
+            border-bottom: 1px solid var(--text-main);
+            transition: opacity 0.2s;
+        }
+        .case-link:hover { opacity: 0.6; }
+
+        .case-recognition {
+            font-size: 13px;
+            color: var(--text-sec);
+            line-height: 1.6;
+        }
+
+        .insta-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            margin-top: var(--s);
+        }
+        .insta-grid a {
+            display: block;
+            aspect-ratio: 1;
+            background: rgba(17, 17, 17, 0.06);
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+            text-decoration: none;
+            transition: transform 0.2s ease;
+        }
+        .insta-grid a:hover { transform: scale(1.02); }
+        .insta-grid img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* ═══════════ FOOTER ═══════════ */
+        .site-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--m) 0;
+            margin-top: var(--m);
+            border-top: 1px solid var(--hair);
+            font-family: var(--mono);
+            font-size: 13px;
+            color: var(--text-ter);
+        }
+        .footer-links { display: flex; gap: var(--s); }
+        .footer-links a {
+            color: var(--text-ter);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .footer-links a:hover { color: var(--text-main); }
+
+        .site-footer-full {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--s) var(--l);
+            border-top: 1px solid var(--hair);
+            font-family: var(--mono);
+            font-size: 13px;
+            color: var(--text-ter);
+        }
+
+        /* ═══════════ SCROLLBAR ═══════════ */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #CCC; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #BBB; }
+
+        /* ═══════════ ANIMATIONS ═══════════ */
 
         @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            *, *::before, *::after { animation: none !important; transition: none !important; }
+            * { animation: none !important; transition: none !important; }
         }
 
         /* ═══════════ RESPONSIVE ═══════════ */
-        @media (max-width: 960px) {
-            .page { padding: 0 var(--s4); }
-            .hero-cols, .split, .resume-grid { grid-template-columns: 1fr; gap: var(--s5); }
-            .tile, .tile-wide { grid-column: span 6; }
-            .case { grid-template-columns: 1fr; padding: var(--s4); }
-            .case-side { position: static; }
-            .next { padding: var(--s5) var(--s4) var(--s4); }
+        @media (max-width: 920px) {
+            body { padding: var(--s); }
+            .aud-layout { grid-template-columns: 1fr; }
+            .aud-sidebar {
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+            .aud-sidebar-head { padding: var(--m) var(--m) var(--s); border-bottom: none; }
+            .aud-list {
+                display: flex;
+                overflow-x: auto;
+                padding: 0 var(--s);
+                scrollbar-width: none;
+            }
+            .aud-list::-webkit-scrollbar { display: none; }
+            .aud-item {
+                flex: 0 0 auto;
+                width: auto;
+                padding: var(--s) var(--xs) 12px;
+                margin-right: var(--s);
+                border-left: none;
+                border-bottom: 2px solid transparent;
+            }
+            .aud-item.selected { border-bottom-color: var(--text-main); background: none; }
+            .aud-item-meta, .aud-item-preview { display: none; }
+            .aud-item-title { margin-bottom: 0; white-space: nowrap; }
+            .aud-detail { padding: var(--l) var(--m); }
+            .tab { min-width: 104px; padding: 5px 14px; }
+            .tab.active { padding-top: 8px; padding-bottom: 8px; }
+            .tab-label { font-size: 14px; padding: 2px 10px; }
+            .resume-wrap { margin: var(--s); }
+            .stat-row { grid-template-columns: 1fr; }
+            .home-top { grid-template-columns: 1fr; gap: var(--l); }
+            .home-grid { grid-template-columns: 1fr; gap: var(--l); }
+            .resume-grid { grid-template-columns: 1fr; gap: var(--l); }
+            .content-col, .home-wrap, .resume-wrap, .resume-header { padding-left: var(--m); padding-right: var(--m); }
+            .resume-photo { width: 84px; height: 84px; }
         }
-        @media (max-width: 760px) {
-            .tile, .tile-wide { grid-column: span 12; min-height: 0; }
-            /* Sections drop to their own row under the name and icons */
-            .topbar { flex-wrap: wrap; row-gap: var(--s2); }
-            .topbar-main { display: contents; }
-            .topbar-rule { display: none; }
-            .views-nav { order: 3; flex-basis: 100%; gap: var(--s4); }
-        }
-        @media (max-width: 560px) {
-            .page { padding: 0 var(--s3); }
-            .section { padding-top: var(--s6); }
-            .case { padding: var(--s4) var(--s3); border-radius: 20px; }
-            .tile { padding: 22px 22px 26px; border-radius: 20px; }
-            .stat-value { font-size: 44px; }
-            .skills { grid-template-columns: 1fr; }
-            .skills div:nth-child(2) { border-top: 2px solid rgba(23, 33, 82, 0.12); }
-            .next { border-radius: 20px 20px 0 0; padding: var(--s5) var(--s3) var(--s3); }
+
+        @media (max-width: 520px) {
+            .skills-grid { grid-template-columns: 1fr; }
+            .tabs-container { padding-left: 16px; }
+            .tab { min-width: 0; padding: 4px 10px; }
+            .tab.active { padding-top: 7px; padding-bottom: 7px; }
+            .tab-label { font-size: 13px; padding: 1px 8px; }
+            .resume-wrap { margin: var(--xs); padding-left: var(--s); padding-right: var(--s); }
+            .entry { flex-direction: column; gap: 4px; }
         }
     </style>
 </head>
 <body>
+<div class="app-window">
 
-<div class="page">
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <a href="mailto:coxja2204@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/jakercox/">LinkedIn</a>
+        <a href="https://github.com/jakec04">GitHub</a>
+    </div>
 
-    <header class="topbar">
-        <div class="topbar-main">
-            <a class="home-link" href="#home">Jake Cox</a>
-            <span class="topbar-rule" aria-hidden="true"></span>
-            <nav class="views-nav" aria-label="Sections">
-                <a href="#home" data-view="home">Home</a>
-                <a href="#work" data-view="work">Case studies</a>
-                <a href="#resume" data-view="resume">Resume</a>
-            </nav>
-        </div>
-        <nav class="contact-nav" aria-label="Contact">
-            <a href="mailto:coxja2204@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6l9-6"/></svg></a>
-            <a href="https://www.linkedin.com/in/jakercox/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 11v5"/><path d="M8 8v.01"/><path d="M12 16v-5"/><path d="M16 16v-3a2 2 0 1 0 -4 0"/><path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4z"/></svg></a>
-            <a href="https://github.com/jakec04" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5"/></svg></a>
-        </nav>
-    </header>
+    <!-- TABS -->
+    <div class="tabs-container" role="tablist" aria-label="Site sections">
+        <button class="tab active" type="button" role="tab" id="tab-home" aria-controls="panel-home" aria-selected="true" data-panel="home"><span class="tab-label">Home</span></button>
+        <button class="tab" type="button" role="tab" id="tab-work" aria-controls="panel-work" aria-selected="false" tabindex="-1" data-panel="work"><span class="tab-label">Case studies</span></button>
+        <button class="tab" type="button" role="tab" id="tab-resume" aria-controls="panel-resume" aria-selected="false" tabindex="-1" data-panel="resume"><span class="tab-label">Resume</span></button>
+    </div>
 
-    <main>
+    <div class="folder-stack">
+    <div class="app-body">
 
-        <!-- ══════════════ HOME ══════════════ -->
-        <div class="view active" id="home">
-        <section class="hero">
-            <h1>Jake Cox</h1>
-            <div class="hero-cols">
-                <p class="hero-lede">Freelance audience product manager, and sometimes a newsroom jack-of-all-trades. I love audience work.</p>
-                <div class="hero-detail">
-                    <p>Through good design, curation and analytics, I help newsrooms grow their newsletters, social channels and everything else that keeps getting folded into the fickle &ldquo;audience&rdquo; title.</p>
-                    <p>My clients have included <strong>Michigan Public</strong>, an NPR affiliate, and <strong>The Hechinger Report</strong>. Before freelancing, I produced <strong>Block Club Chicago</strong>'s daily newsletters as an intern for lists totaling more than 100,000 subscribers, and I ran digital at <strong>The DePaulia</strong>. The reporting I did along the way won three Peter Lisagor Awards and a Crystal Pillar at the 2026 Chicago/Midwest Emmy Awards.</p>
-                    <div class="actions">
-                        <a href="mailto:coxja2204@gmail.com" class="btn btn-solid">Email me</a>
-                        <a href="jake-cox-resume.pdf" class="btn" download>Download resume (PDF)</a>
+        <!-- ══════════════════════════════════════════ -->
+        <!-- HOME                                       -->
+        <!-- ══════════════════════════════════════════ -->
+        <div class="panel active" id="panel-home" role="tabpanel" aria-labelledby="tab-home">
+            <div class="scroll-area">
+                <div class="home-wrap">
+
+                    <div class="home-top">
+                        <div class="hero-area">
+                            <h1 class="hero-name">Jake Cox</h1>
+                            <p class="hero-text">Freelance audience product manager, and sometimes a newsroom jack-of-all-trades. I love audience work.</p>
+                            <p class="hero-detail">Through good design, curation and analytics, I help newsrooms grow their newsletters, social channels and everything else that keeps getting folded into the fickle &ldquo;audience&rdquo; title.</p>
+                            <p class="hero-detail">My clients have included <strong>Michigan Public</strong>, an NPR affiliate, and <strong>The Hechinger Report</strong>. Before freelancing, I produced <strong>Block Club Chicago</strong>'s daily newsletters as an intern for lists totaling more than 100,000 subscribers, and I ran digital at <strong>The DePaulia</strong>. The reporting I did along the way won three Peter Lisagor Awards and a Crystal Pillar at the 2026 Chicago/Midwest Emmy Awards.</p>
+                            <div class="hero-actions">
+                                <a href="mailto:coxja2204@gmail.com" class="hero-cta">Email me</a>
+                                <a href="jake-cox-resume.pdf" class="hero-cta" download>Download resume (PDF)</a>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="sec-head" style="margin-bottom: var(--s);"><h2 class="sec-title">Featured project</h2></div>
+                            <div class="featured-card">
+                                <div class="featured-label">Block Club Chicago, 2025</div>
+                                <div class="featured-title">WhatsApp channel for immigration coverage</div>
+                                <p class="featured-desc">More than 3,200 subscribers in six weeks.</p>
+                                <a href="#work/whatsapp" class="featured-link">Read the case study</a>
+                            </div>
+                        </div>
                     </div>
+
+                    <div class="home-grid">
+                        <div class="sec" style="margin-bottom: 0;">
+                            <div class="sec-head">
+                                <h2 class="sec-title">Reporting</h2>
+                                <span class="sec-count">5</span>
+                            </div>
+                            <p class="featured-desc" style="margin-bottom: 1rem;">Civic, arts and LGBTQ+ stories from Block Club and The DePaulia.</p>
+                            <div class="entry">
+                                <div><div class="entry-hed"><a href="https://blockclubchicago.org/2025/06/12/the-windy-city-times-told-lgbtq-stories-when-no-one-else-would-40-years-later-theyre-still-at-it/" target="_blank" rel="noopener">The Windy City Times Told LGBTQ+ Stories When No One Else Would. 40 Years Later, They're Still At It</a></div></div>
+                                <div class="entry-meta">Block Club Chicago &middot; Jun 2025</div>
+                            </div>
+                            <div class="entry">
+                                <div><div class="entry-hed"><a href="https://blockclubchicago.org/2025/10/22/resilience-arts-fest-to-showcase-stories-from-prison-and-beyond-art-humanizes-people/" target="_blank" rel="noopener">Resilience Arts Fest To Showcase Stories From Prison And Beyond: 'Art Humanizes People'</a></div></div>
+                                <div class="entry-meta">Block Club Chicago &middot; Oct 2025</div>
+                            </div>
+                            <div class="entry">
+                                <div><div class="entry-hed"><a href="https://blockclubchicago.org/2025/07/29/queer-radical-fair-returns-celebrating-acceptance-through-fashion/" target="_blank" rel="noopener">Queer Radical Fair Returns, Celebrating Acceptance Through Fashion</a></div></div>
+                                <div class="entry-meta">Block Club Chicago &middot; Jul 2025</div>
+                            </div>
+                            <div class="entry">
+                                <div>
+                                    <div class="entry-hed"><a href="https://depauliaonline.com/71546/news/campusnews/thats-not-doing-security-to-me-privately-contracted-security-guard-relocated-off-depaul-campus/" target="_blank" rel="noopener">'That's not doing security to me': Security guard relocated off DePaul campus</a></div>
+                                    <div class="entry-award">ACP 4th place, Best News Story</div>
+                                </div>
+                                <div class="entry-meta">The DePaulia &middot; Sep 2024</div>
+                            </div>
+                            <div class="entry">
+                                <div><div class="entry-hed"><a href="https://depauliaonline.com/75464/artslife/james-baldwins-enduring-legacy-on-display-at-depaul/" target="_blank" rel="noopener">James Baldwin's enduring legacy on display at DePaul</a></div></div>
+                                <div class="entry-meta">The DePaulia &middot; Feb 2025</div>
+                            </div>
+                        </div>
+
+                        <div class="sec" style="margin-bottom: 0;">
+                            <div class="sec-head">
+                                <h2 class="sec-title">Newsletters</h2>
+                                <span class="sec-count">3</span>
+                            </div>
+                            <p class="featured-desc" style="margin-bottom: 1rem;">Editions I wrote and built at Block Club Chicago.</p>
+                            <div class="entry">
+                                <div class="entry-hed"><a href="newsletters/afternoon-digest-2026-01-09.html" target="_blank">Afternoon Digest</a></div>
+                                <div class="entry-meta">Block Club Chicago &middot; Jan 9, 2026</div>
+                            </div>
+                            <div class="entry">
+                                <div class="entry-hed"><a href="newsletters/proud-city-holiday-2025.html" target="_blank">Proud City, holiday edition</a></div>
+                                <div class="entry-meta">Block Club Chicago &middot; Dec 2025</div>
+                            </div>
+                            <div class="entry">
+                                <div class="entry-hed"><a href="newsletters/proud-city-2025-06-12.html" target="_blank">Proud City</a></div>
+                                <div class="entry-meta">Block Club Chicago &middot; Jun 12, 2025</div>
+                            </div>
+                        </div>
+                    </div>
+                    <footer class="site-footer">
+                        <span>&copy; 2026 Jake Cox. Available for full-time and contract work.</span>
+                        <div class="footer-links">
+                            <a href="mailto:coxja2204@gmail.com">Email</a>
+                            <a href="https://www.linkedin.com/in/jakercox/">LinkedIn</a>
+                            <a href="https://github.com/jakec04">GitHub</a>
+                        </div>
+                    </footer>
                 </div>
             </div>
-
-            <div class="tiles">
-                <a class="tile tile-wide c-pink" href="#case-whatsapp" style="--i:0">
-                    <span class="tile-top"><span class="tile-outlet">Block Club Chicago</span><span>2025</span></span>
-                    <span class="tile-big">More than 3,200 subscribers in six weeks</span>
-                    <span class="tile-name">WhatsApp channel for immigration coverage</span>
-                </a>
-                <a class="tile c-yellow" href="#case-newsletters" style="--i:1">
-                    <span class="tile-top"><span class="tile-outlet">Block Club Chicago</span><span>2025&ndash;26</span></span>
-                    <span class="tile-big">25+ editions a week to 130,000 subscribers</span>
-                    <span class="tile-name">Daily newsletter production</span>
-                </a>
-                <a class="tile c-blue" href="#case-betting" style="--i:2">
-                    <span class="tile-top"><span class="tile-outlet">NBC5 Chicago</span><span>2025</span></span>
-                    <span class="tile-big">A news app for a Lisagor-winning investigation</span>
-                    <span class="tile-name">Sports-betting tax calculator</span>
-                </a>
-                <a class="tile tile-wide c-green" href="#case-instagram" style="--i:3">
-                    <span class="tile-top"><span class="tile-outlet">The DePaulia</span><span>2024&ndash;25</span></span>
-                    <span class="tile-big">53% more followers and 250,000 organic views</span>
-                    <span class="tile-name">Instagram growth</span>
-                </a>
-            </div>
-            <p class="more-links"><a href="#work">Read the full case studies</a><a href="#resume">See the full resume</a></p>
-        </section>
-
-        <!-- ══════════════ REPORTING + NEWSLETTERS ══════════════ -->
-        <section class="section split" id="reporting">
-            <div>
-                <h2>Reporting</h2>
-                <p class="split-intro">Civic, arts and LGBTQ+ stories from Block Club and The DePaulia.</p>
-                <ul class="list">
-                    <li><a href="https://blockclubchicago.org/2025/06/12/the-windy-city-times-told-lgbtq-stories-when-no-one-else-would-40-years-later-theyre-still-at-it/" target="_blank" rel="noopener"><span><span class="list-title">The Windy City Times Told LGBTQ+ Stories When No One Else Would. 40 Years Later, They're Still At It</span><span class="list-src">Block Club Chicago</span></span><span class="list-date">Jun 2025</span></a></li>
-                    <li><a href="https://blockclubchicago.org/2025/10/22/resilience-arts-fest-to-showcase-stories-from-prison-and-beyond-art-humanizes-people/" target="_blank" rel="noopener"><span><span class="list-title">Resilience Arts Fest To Showcase Stories From Prison And Beyond: 'Art Humanizes People'</span><span class="list-src">Block Club Chicago</span></span><span class="list-date">Oct 2025</span></a></li>
-                    <li><a href="https://blockclubchicago.org/2025/07/29/queer-radical-fair-returns-celebrating-acceptance-through-fashion/" target="_blank" rel="noopener"><span><span class="list-title">Queer Radical Fair Returns, Celebrating Acceptance Through Fashion</span><span class="list-src">Block Club Chicago</span></span><span class="list-date">Jul 2025</span></a></li>
-                    <li><a href="https://depauliaonline.com/71546/news/campusnews/thats-not-doing-security-to-me-privately-contracted-security-guard-relocated-off-depaul-campus/" target="_blank" rel="noopener"><span><span class="list-title">'That's not doing security to me': Security guard relocated off DePaul campus</span><span class="list-src">The DePaulia. ACP 4th place, Best News Story</span></span><span class="list-date">Sep 2024</span></a></li>
-                    <li><a href="https://depauliaonline.com/75464/artslife/james-baldwins-enduring-legacy-on-display-at-depaul/" target="_blank" rel="noopener"><span><span class="list-title">James Baldwin's enduring legacy on display at DePaul</span><span class="list-src">The DePaulia</span></span><span class="list-date">Feb 2025</span></a></li>
-                </ul>
-            </div>
-            <div>
-                <h2>Newsletters</h2>
-                <p class="split-intro">Editions I wrote and built at Block Club Chicago.</p>
-                <ul class="list">
-                    <li><a href="newsletters/afternoon-digest-2026-01-09.html" target="_blank"><span><span class="list-title">Afternoon Digest</span><span class="list-src">Block Club Chicago</span></span><span class="list-date">Jan 9, 2026</span></a></li>
-                    <li><a href="newsletters/proud-city-holiday-2025.html" target="_blank"><span><span class="list-title">Proud City, holiday edition</span><span class="list-src">Block Club Chicago</span></span><span class="list-date">Dec 2025</span></a></li>
-                    <li><a href="newsletters/proud-city-2025-06-12.html" target="_blank"><span><span class="list-title">Proud City</span><span class="list-src">Block Club Chicago</span></span><span class="list-date">Jun 12, 2025</span></a></li>
-                </ul>
-            </div>
-        </section>
-
         </div>
 
-        <!-- ══════════════ CASE STUDIES ══════════════ -->
-        <div class="view" id="view-work">
-        <section class="section">
-            <div class="section-head">
-                <h2>Case studies</h2>
-                <p>What the problem was, what I did, what it moved.</p>
-            </div>
-
-            <!-- WhatsApp -->
-            <article class="case c-pink" id="case-whatsapp">
-                <div class="case-side">
-                    <span class="outlet">Block Club Chicago</span>
-                    <h3>WhatsApp channel launch</h3>
-                    <p class="case-meta">October 2025. Immigration news distribution.</p>
-                    <div class="case-image">
-                        <img src="images/whatsapp_mockups.jpg" alt="Block Club Chicago WhatsApp broadcast channel on two phones" width="1600" height="900">
+        <!-- ══════════════════════════════════════════ -->
+        <!-- RESUME                                     -->
+        <!-- ══════════════════════════════════════════ -->
+        <div class="panel" id="panel-resume" role="tabpanel" aria-labelledby="tab-resume">
+            <div class="scroll-area">
+                <div class="resume-wrap">
+                    <div class="resume-header">
+                        <div class="resume-header-text">
+                            <h2>Resume</h2>
+                            <a class="resume-download" href="jake-cox-resume.pdf" download>Download resume (PDF)</a>
+                        </div>
+                        <img class="resume-photo" src="images/profile.jpg" alt="Jake Cox" width="104" height="104">
                     </div>
-                    <div class="stats">
-                        <div><span class="stat-value">3,200+</span><span class="stat-label">subscribers in the six weeks after the Oct. 8 launch</span></div>
+
+                    <div class="resume-grid">
+
+                        <!-- LEFT COLUMN -->
+                        <div>
+                            <div class="sec" style="margin-bottom: var(--xl);">
+                                <div class="sec-head"><h3 class="sec-title">Experience</h3></div>
+                                <div class="detail-card">
+                                    <div class="detail-card-head">
+                                        <div class="detail-card-title">Contract Audience Product Manager</div>
+                                        <div class="detail-card-meta">Jun 2026 to present</div>
+                                    </div>
+                                    <div class="detail-card-org">Michigan Public and The Hechinger Report &middot; Remote</div>
+                                    <ul class="detail-list">
+                                        <li>Support a new audience product from user testing through launch preparation</li>
+                                        <li>Run user testing and focus groups, turning feedback into ranked priorities for engineers and editors</li>
+                                        <li>Define tracking and reporting needs across streaming, donor, web and email platforms for a station-wide analytics buildout</li>
+                                        <li>Write Mailchimp SOPs and a UTM tracking standard for Michigan Public's newsletters</li>
+                                        <li>Build, test and send weekday newsletters in Mailchimp and ActiveCampaign, and write Weekly Update subject lines and intros</li>
+                                        <li>Lay out and quality-check stories in WordPress before they publish</li>
+                                    </ul>
+                                </div>
+                                <div class="detail-card">
+                                    <div class="detail-card-head">
+                                        <div class="detail-card-title">Newsletter Intern</div>
+                                        <div class="detail-card-meta">Apr 2025 to May 2026</div>
+                                    </div>
+                                    <div class="detail-card-org">Block Club Chicago &middot; Chicago, Ill.</div>
+                                    <ul class="detail-list">
+                                        <li>Launched and grew a WhatsApp broadcast channel to 3,200+ subscribers in six weeks, delivering verified immigration coverage to communities most affected by federal enforcement; written up by the Knight Foundation, American Journalism Project and Medill Solutions Journalism Hub, cited by Reuters, and presented to the Newspack community</li>
+                                        <li>Produced daily newsletters across lists totaling 130,000+ subscribers (3,000 to 90,000 per send), making real-time story selection and placement calls against deadline</li>
+                                        <li>Analyzed open rates, CTR and CTOR across daily sends to A/B test subject lines and optimize story hierarchy for engagement lift</li>
+                                        <li>Used Chartbeat daily for engagement tracking and story selection</li>
+                                        <li>Worked with the revenue team on donor emails built around personal stories and on ad emails sold to advertisers</li>
+                                        <li>Reported breaking news and enterprise features across civic, arts, LGBTQ+ and weather beats for a nonprofit hyperlocal newsroom</li>
+                                        <li>Worked with editors and reporters to rework editions as coverage priorities shifted during the day</li>
+                                    </ul>
+                                </div>
+                                <div class="detail-card">
+                                    <div class="detail-card-head">
+                                        <div class="detail-card-title">Producer and Lead Data Analyst</div>
+                                        <div class="detail-card-meta">Mar 2025 to Nov 2025</div>
+                                    </div>
+                                    <div class="detail-card-org">DePaul Center for Journalism Integrity and Excellence and NBC5 Chicago &middot; Chicago, Ill.</div>
+                                    <ul class="detail-list">
+                                        <li>Led data analysis, fact-checking and structural editing on two long-form investigations produced with NBC5 Chicago's I-Team</li>
+                                        <li>Built a Python web scraper to extract Illinois GA witness slips, surfacing opposition patterns that powered an investigative report</li>
+                                        <li>Developed an interactive news app showing bettors what Illinois' per-wager sports-betting tax could cost them if sportsbooks passed it on</li>
+                                        <li>Packaged investigative findings for multi-platform publication and produced vertical video for Facebook, Instagram and YouTube</li>
+                                        <li>Both reports won 2026 Chicago Headline Club Peter Lisagor Awards and earned 2026 Chicago/Midwest Emmy nominations; the homeschool report won a Crystal Pillar for public service reporting</li>
+                                    </ul>
+                                </div>
+                                <div class="detail-card">
+                                    <div class="detail-card-head">
+                                        <div class="detail-card-title">Digital Managing Editor</div>
+                                        <div class="detail-card-meta">Mar 2024 to Oct 2025</div>
+                                    </div>
+                                    <div class="detail-card-org">The DePaulia &middot; Chicago, Ill.</div>
+                                    <ul class="detail-list">
+                                        <li>Grew Instagram followers 53% (+2,000) and drove 250K+ organic views by rebuilding the social strategy around short-form video, platform-native formats and a repeatable content workflow that outlasted my tenure</li>
+                                        <li>Directed live breaking news coverage, including a student encampment live blog that won a 2025 Peter Lisagor Award for Deadline Writing in the professional Small Newsroom category</li>
+                                        <li>Led a digital staff of 25 across web, social and newsletter, setting editorial priorities and coaching reporters on deadline</li>
+                                        <li>Relaunched the paper's newsletter, social and search strategy, including moving the newsletter from Substack to ActiveCampaign; grew newsletter subscribers to nearly 1,000</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="sec" style="margin-bottom: 0;">
+                                <div class="sec-head"><h3 class="sec-title">Selected projects</h3></div>
+                                <div class="compact-entry">
+                                    <div class="compact-title">Sports-Betting Tax News App <span class="compact-stack">in HTML and JavaScript</span></div>
+                                    <div class="compact-sub">Interactive calculator built to accompany NBC5 Chicago's investigation of Illinois' new per-wager sports-betting tax. <a href="#work/betting">Case study</a>, <a href="https://github.com/jakec04/wagering-tax-app" target="_blank" rel="noopener">repo</a></div>
+                                </div>
+                                <div class="compact-entry">
+                                    <div class="compact-title">Illinois General Assembly Web Scraper <span class="compact-stack">in Python and BeautifulSoup</span></div>
+                                    <div class="compact-sub">Automated tool collecting public testimony data from the Illinois legislature to measure opposition to a homeschooling regulation bill. The report won a 2026 Peter Lisagor Award for education reporting and a Crystal Pillar for public service reporting at the 2026 Chicago/Midwest Emmy Awards. <a href="https://www.nbcchicago.com/news/local/parents-lawmakers-battle-over-illinois-homeschool-act-what-to-know/3760545/" target="_blank" rel="noopener">Reporting</a>, <a href="https://github.com/jakec04/ILGA_scraper" target="_blank" rel="noopener">scraper</a></div>
+                                </div>
+                                <div class="compact-entry">
+                                    <div class="compact-title">Michigan Public Wikidata Record <span class="compact-stack">structured data</span></div>
+                                    <div class="compact-sub">Audited and updated the station's Wikidata item (FCC facility IDs, call signs, website qualifiers, Google Knowledge Graph ID) to bring it in line with structured-data best practices. <a href="https://www.wikidata.org/wiki/Q16974093" target="_blank" rel="noopener">Q16974093</a></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- RIGHT COLUMN -->
+                        <div class="resume-col-right">
+                            <div class="sec" style="margin-bottom: 0;">
+                                <div class="sec-head"><h3 class="sec-title">Recognition</h3></div>
+                                <div class="awards-grid">
+                                    <div class="award-block">
+                                        <div class="award-org">Chicago/Midwest Emmy Awards, 2026</div>
+                                        <ul class="award-list">
+                                            <li class="award-hm">NATAS Chicago/Midwest</li>
+                                            <li>Crystal Pillar Award, Public Service Reporting</li>
+                                            <li><span class="award-hm">Nomination:</span> College Student Production: Sports</li>
+                                        </ul>
+                                    </div>
+                                    <div class="award-block">
+                                        <div class="award-org">Peter Lisagor Awards</div>
+                                        <ul class="award-list">
+                                            <li class="award-hm">Chicago Headline Club</li>
+                                            <li>Deadline Writing (Small Newsroom), 2025</li>
+                                            <li>Best Education Reporting (Student), 2026</li>
+                                            <li>Best Politics &amp; Government Reporting (Student), 2026</li>
+                                        </ul>
+                                    </div>
+                                    <div class="award-block">
+                                        <div class="award-org">Associated Collegiate Press</div>
+                                        <ul class="award-list">
+                                            <li>4th Place, Best News Story</li>
+                                            <li>6th Place, Best of Show Website</li>
+                                            <li><span class="award-hm">Honorable mention:</span> Breaking News Story</li>
+                                            <li><span class="award-hm">Honorable mention:</span> Best In-Depth News Story</li>
+                                            <li><span class="award-hm">Honorable mention:</span> Social Media Reporting</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="sec" style="margin-bottom: 0;">
+                                <div class="sec-head"><h3 class="sec-title">Education</h3></div>
+                                <div class="compact-entry">
+                                    <div class="compact-title">DePaul University, B.A. in Journalism (cum laude)</div>
+                                    <div class="compact-sub">Minor in English Literature, certificate in Geographic Information Systems. Graduated June 2026. Coursework in data journalism, GIS and spatial analysis, media law and investigative reporting.</div>
+                                </div>
+                                <div class="compact-entry">
+                                    <div class="compact-title">DePaul FOIA Fellows Bootcamp</div>
+                                    <div class="compact-sub">Public records skills, FOIA strategy, request tracking and follow-up reporting</div>
+                                </div>
+                                <div class="compact-entry">
+                                    <div class="compact-title">Professional memberships</div>
+                                    <div class="compact-sub">Investigative Reporters and Editors; Chicago Headline Club, SPJ; Online News Association</div>
+                                </div>
+                            </div>
+
+                            <div class="sec" style="margin-bottom: 0;">
+                                <div class="sec-head"><h3 class="sec-title">Skills</h3></div>
+                                <div class="skills-grid">
+                                    <div class="skill-item"><div class="skill-name">Product management</div><div class="skill-detail">Roadmaps, scoping, launch tracking, backlog triage, Notion</div></div>
+                                    <div class="skill-item"><div class="skill-name">Working with vendors</div><div class="skill-detail">Scoping with outside dev shops, QA, go-live, data access reviews</div></div>
+                                    <div class="skill-item"><div class="skill-name">Analytics and measurement</div><div class="skill-detail">GA4 event design, UTM taxonomy, Chartbeat, Triton, dashboard specs</div></div>
+                                    <div class="skill-item"><div class="skill-name">Audience and lifecycle</div><div class="skill-detail">Newsletters, Apple News and news aggregators, retention loops, A/B testing</div></div>
+                                    <div class="skill-item"><div class="skill-name">Email and CRM</div><div class="skill-detail">Mailchimp, HTML email, ESP migration, deliverability, list health</div></div>
+                                    <div class="skill-item"><div class="skill-name">Privacy and consent</div><div class="skill-detail">CCPA requirements, consent flows, first-party data handling</div></div>
+                                    <div class="skill-item"><div class="skill-name">Programming and web</div><div class="skill-detail">HTML/CSS, Python, R, GitHub, Apple News Format JSON</div></div>
+                                    <div class="skill-item"><div class="skill-name">Data analysis</div><div class="skill-detail">Cleaning, visualization, Datawrapper, Flourish</div></div>
+                                    <div class="skill-item"><div class="skill-name">Editorial</div><div class="skill-detail">Breaking news, enterprise, AP style, FOIA, live updates</div></div>
+                                    <div class="skill-item"><div class="skill-name">GIS and mapping</div><div class="skill-detail">ArcGIS Pro, Leaflet.js, spatial analysis</div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <footer class="site-footer">
+                        <span>&copy; 2026 Jake Cox. Available for full-time and contract work.</span>
+                        <div class="footer-links">
+                            <a href="mailto:coxja2204@gmail.com">Email</a>
+                            <a href="https://www.linkedin.com/in/jakercox/">LinkedIn</a>
+                            <a href="https://github.com/jakec04">GitHub</a>
+                        </div>
+                    </footer>
+                </div>
+            </div>
+        </div>
+
+        <!-- ══════════════════════════════════════════ -->
+        <!-- WORK                                       -->
+        <!-- ══════════════════════════════════════════ -->
+        <div class="panel" id="panel-work" role="tabpanel" aria-labelledby="tab-work">
+            <div class="aud-layout">
+                <div class="aud-sidebar">
+                    <div class="aud-sidebar-head">
+                        <h2 class="aud-sidebar-title">Case studies</h2>
+                        <div class="aud-sidebar-sub">What the problem was, what I did, what it moved.</div>
+                    </div>
+                    <div class="aud-list" role="tablist" aria-orientation="vertical" aria-label="Case studies">
+                        <button class="aud-item selected" type="button" role="tab" id="audtab-whatsapp" aria-controls="aud-whatsapp" aria-selected="true" data-aud="whatsapp">
+                            <div class="aud-item-meta"><span>2025</span><span>Block Club Chicago</span></div>
+                            <div class="aud-item-title">WhatsApp channel launch</div>
+                            <div class="aud-item-preview">More than 3,200 subscribers in six weeks</div>
+                        </button>
+                        <button class="aud-item" type="button" role="tab" id="audtab-newsletters" aria-controls="aud-newsletters" aria-selected="false" tabindex="-1" data-aud="newsletters">
+                            <div class="aud-item-meta"><span>2025&ndash;26</span><span>Block Club Chicago</span></div>
+                            <div class="aud-item-title">Daily newsletter production</div>
+                            <div class="aud-item-preview">25+ editions a week to 130,000 subscribers</div>
+                        </button>
+                        <button class="aud-item" type="button" role="tab" id="audtab-betting" aria-controls="aud-betting" aria-selected="false" tabindex="-1" data-aud="betting">
+                            <div class="aud-item-meta"><span>2025</span><span>NBC5 Chicago</span></div>
+                            <div class="aud-item-title">Sports-betting tax calculator</div>
+                            <div class="aud-item-preview">A news app for a Lisagor-winning investigation</div>
+                        </button>
+                        <button class="aud-item" type="button" role="tab" id="audtab-instagram" aria-controls="aud-instagram" aria-selected="false" tabindex="-1" data-aud="instagram">
+                            <div class="aud-item-meta"><span>2024&ndash;25</span><span>The DePaulia</span></div>
+                            <div class="aud-item-title">Instagram growth</div>
+                            <div class="aud-item-preview">53% more followers and 250,000 organic views</div>
+                        </button>
                     </div>
                 </div>
-                <div class="case-body">
-                    <section class="case-sec">
-                        <h4>The problem</h4>
-                        <p>About three months before federal immigration agents arrived in Chicago for Operation Midway Blitz in fall 2025, I'd pitched WhatsApp as a way to reach Spanish-speaking readers on the Southwest Side. The raids made it urgent.</p>
-                        <p>In 2021, Pew found Hispanic Americans used WhatsApp at 46%, far above other groups, and it mirrors how many residents already organize: family threads, group chats, local broadcasts. A broadcast channel is one-way, so readers get the news without it turning into a group chat.</p>
-                    </section>
-                    <section class="case-sec">
-                        <h4>What I did</h4>
-                        <ul>
+
+                <div class="aud-detail">
+
+                    <!-- WhatsApp -->
+                    <div class="aud-detail-panel active" id="aud-whatsapp" role="tabpanel" aria-labelledby="audtab-whatsapp">
+                        <div class="aud-detail-meta">Block Club Chicago</div>
+                        <h3 class="aud-detail-title">WhatsApp channel launch</h3>
+                        <div class="aud-detail-org">October 2025. Immigration news distribution.</div>
+
+                        <div class="case-image">
+                            <img src="images/whatsapp_mockups.jpg" alt="Block Club Chicago WhatsApp broadcast channel on two phones">
+                        </div>
+
+                        <div class="stat-row stat-row-single">
+                            <div class="stat-card"><span class="stat-value">3,200+</span><span class="stat-label">subscribers in the six weeks after the Oct. 8 launch</span></div>
+                        </div>
+
+                        <div class="case-section-head">The problem</div>
+                        <div class="case-body">
+                            <p>About three months before federal immigration agents arrived in Chicago for Operation Midway Blitz in fall 2025, I'd pitched WhatsApp as a way to reach Spanish-speaking readers on the Southwest Side. The raids made it urgent.</p>
+                            <p>In 2021, Pew found Hispanic Americans used WhatsApp at 46%, far above other groups, and it mirrors how many residents already organize: family threads, group chats, local broadcasts. A broadcast channel is one-way, so readers get the news without it turning into a group chat.</p>
+                        </div>
+
+                        <div class="case-section-head">What I did</div>
+                        <ul class="case-list">
                             <li>Set the channel up on a newsroom phone so it wasn't tied to one staffer's number, with editor review before every post</li>
                             <li>Settled on a format of one to three already-published stories plus a strong photo, which one person could build in minutes</li>
                             <li>Only shared reporting that was verified and live on the site, and didn't promise readers more security than our other platforms</li>
                             <li>Posted daily at the height of enforcement, then a few times a week as things settled</li>
                             <li>Promoted it through our newsletters, a launch story and social</li>
                         </ul>
-                    </section>
-                    <section class="case-sec">
-                        <h4>What I'd change</h4>
-                        <p>WhatsApp only shows 30 days of reach and follower data, and subscribers are anonymous. I'd build our own tracking into the links from day one. I'd also set a recurring reminder once we dropped below daily posting, because a channel that isn't part of the daily workflow slips.</p>
-                    </section>
-                    <section class="case-sec">
-                        <h4>Recognition</h4>
-                        <p>The American Journalism Project, the Medill Solutions Journalism Hub and the Knight Foundation each wrote about the channel, and Reuters mentioned it in a report on student journalists covering ICE. I also presented the channel to the Newspack community.</p>
-                        <a href="https://newspack.com/reach-new-audiences-with-whatsapp/" class="link-card" target="_blank" rel="noopener">
-                            <small>Written for Newspack</small>
-                            <span>Read my full write-up on how we built the channel</span>
-                        </a>
-                    </section>
-                </div>
-            </article>
 
-            <!-- Newsletter production -->
-            <article class="case c-yellow" id="case-newsletters">
-                <div class="case-side">
-                    <span class="outlet">Block Club Chicago</span>
-                    <h3>Daily newsletter production</h3>
-                    <p class="case-meta">2025&ndash;2026. Newsletter desk.</p>
-                    <div class="case-image">
-                        <img src="images/newsletter_mockups.jpg" alt="Block Club Chicago newsletter editions on phones" width="1600" height="900" loading="lazy">
+                        <div class="case-section-head">What I'd change</div>
+                        <div class="case-body">
+                            <p>WhatsApp only shows 30 days of reach and follower data, and subscribers are anonymous. I'd build our own tracking into the links from day one. I'd also set a recurring reminder once we dropped below daily posting, because a channel that isn't part of the daily workflow slips.</p>
+                        </div>
+
+                        <div class="case-section-head">Recognition</div>
+                        <p class="case-recognition">The American Journalism Project, the Medill Solutions Journalism Hub and the Knight Foundation each wrote about the channel, and Reuters mentioned it in a report on student journalists covering ICE. I also presented the channel to the Newspack community.</p>
+
+                        <a href="https://newspack.com/reach-new-audiences-with-whatsapp/" class="case-feature-link" target="_blank" rel="noopener">
+                            <div class="case-feature-meta">Written for Newspack</div>
+                            <div class="case-feature-title">Read my full write-up on how we built the channel</div>
+                        </a>
                     </div>
-                    <div class="stats">
-                        <div><span class="stat-value">25+</span><span class="stat-label">editions a week</span></div>
-                        <div><span class="stat-value">130K+</span><span class="stat-label">subscribers across all lists</span></div>
-                        <div><span class="stat-value">3K&ndash;90K</span><span class="stat-label">readers per send, depending on the list</span></div>
-                    </div>
-                </div>
-                <div class="case-body">
-                    <section class="case-sec">
-                        <h4>The problem</h4>
-                        <p>Block Club sends more than 25 editions a week across lists totaling more than 130,000 subscribers, most of them reading on a phone. Each one has to tell a reader what matters in their neighborhood in a few seconds, and the day's coverage keeps changing after the edition is drafted.</p>
-                    </section>
-                    <section class="case-sec">
-                        <h4>What I did</h4>
-                        <ul>
+
+                    <!-- Newsletter production -->
+                    <div class="aud-detail-panel" id="aud-newsletters" role="tabpanel" aria-labelledby="audtab-newsletters">
+                        <div class="aud-detail-meta">Block Club Chicago</div>
+                        <h3 class="aud-detail-title">Daily newsletter production</h3>
+                        <div class="aud-detail-org">2025&ndash;2026. Newsletter desk.</div>
+
+                        <div class="case-image">
+                            <img src="images/newsletter_mockups.jpg" alt="Block Club Chicago newsletter editions on phones">
+                        </div>
+
+                        <div class="stat-row stat-row-3">
+                            <div class="stat-card"><span class="stat-value">25+</span><span class="stat-label">editions a week</span></div>
+                            <div class="stat-card"><span class="stat-value">130K+</span><span class="stat-label">subscribers across all lists</span></div>
+                            <div class="stat-card"><span class="stat-value">3K&ndash;90K</span><span class="stat-label">readers per send, depending on the list</span></div>
+                        </div>
+
+                        <div class="case-section-head">The problem</div>
+                        <div class="case-body">
+                            <p>Block Club sends more than 25 editions a week across lists totaling more than 130,000 subscribers, most of them reading on a phone. Each one has to tell a reader what matters in their neighborhood in a few seconds, and the day's coverage keeps changing after the edition is drafted.</p>
+                        </div>
+
+                        <div class="case-section-head">What I did</div>
+                        <ul class="case-list">
                             <li>Wrote and edited daily editions, packaging reporters' stories for a phone screen</li>
                             <li>A/B tested subject lines against open rate, CTR and CTOR</li>
                             <li>Used Chartbeat daily to track engagement and choose which stories to feature</li>
@@ -643,272 +1305,163 @@
                             <li>Designed custom email layouts, adapted from Block Club's templates, for large features and original service, arts and civic pieces</li>
                             <li>Worked with the revenue team on donor emails that wove personal stories into their recommended asks, and on ad emails that advertisers bought</li>
                         </ul>
-                    </section>
-                </div>
-            </article>
-
-            <!-- Sports betting -->
-            <article class="case c-blue" id="case-betting">
-                <div class="case-side">
-                    <span class="outlet">NBC5 Chicago</span>
-                    <h3>Sports-betting tax calculator</h3>
-                    <p class="case-meta">With DePaul's Center for Journalism Integrity and Excellence, 2025. Interactive news app in HTML and JavaScript.</p>
-                    <div class="case-links">
-                        <a href="https://www.nbcchicago.com/chicago-sports-bears-sox-cubs-bulls-blackhawks/illinois-quietly-increases-cost-of-online-betting-and-chicago-may-be-next/3852846/" target="_blank" rel="noopener">Read the investigation</a>
-                        <a href="https://github.com/jakec04/wagering-tax-app" target="_blank" rel="noopener">View the repo</a>
                     </div>
-                </div>
-                <div class="case-body">
-                    <section class="case-sec">
-                        <h4>The problem</h4>
-                        <p>Illinois added a per-wager tax on online sports bets, charged to the sportsbooks. A charge on every bet is hard to picture from a story alone, so the calculator shows readers what it could cost them, based on how they bet, if sportsbooks passed it straight through.</p>
-                    </section>
-                    <section class="case-sec">
-                        <h4>What I did</h4>
-                        <ul>
+
+                    <!-- Sports betting -->
+                    <div class="aud-detail-panel" id="aud-betting" role="tabpanel" aria-labelledby="audtab-betting">
+                        <div class="aud-detail-meta">NBC5 Chicago</div>
+                        <h3 class="aud-detail-title">Sports-betting tax calculator</h3>
+                        <div class="aud-detail-org">With DePaul's Center for Journalism Integrity and Excellence, 2025. Interactive news app in HTML and JavaScript.</div>
+
+                        <div class="case-links">
+                            <a class="case-link" href="https://www.nbcchicago.com/chicago-sports-bears-sox-cubs-bulls-blackhawks/illinois-quietly-increases-cost-of-online-betting-and-chicago-may-be-next/3852846/" target="_blank" rel="noopener">Read the investigation</a>
+                            <a class="case-link" href="https://github.com/jakec04/wagering-tax-app" target="_blank" rel="noopener">View the repo</a>
+                        </div>
+
+                        <div class="case-section-head">The problem</div>
+                        <div class="case-body"><p>Illinois added a per-wager tax on online sports bets, charged to the sportsbooks. A charge on every bet is hard to picture from a story alone, so the calculator shows readers what it could cost them, based on how they bet, if sportsbooks passed it straight through.</p></div>
+
+                        <div class="case-section-head">What I did</div>
+                        <ul class="case-list">
                             <li>Led data analysis and fact-checking on the investigation with NBC5 Chicago's I-Team</li>
                             <li>Built a calculator that lets bettors enter how they bet and see what the tax could cost them if it were passed on</li>
                             <li>Shipped it alongside the story so readers could go straight from the reporting to their own numbers</li>
                         </ul>
-                    </section>
-                    <section class="case-sec">
-                        <h4>Recognition</h4>
-                        <p>The investigation won the 2026 Chicago Headline Club Peter Lisagor Award for Best Politics &amp; Government Reporting (Student) and was nominated for a 2026 Chicago/Midwest Emmy in College Student Production: Sports.</p>
-                    </section>
-                </div>
-            </article>
 
-            <!-- Instagram -->
-            <article class="case c-green" id="case-instagram">
-                <div class="case-side">
-                    <span class="outlet">The DePaulia</span>
-                    <h3>Instagram growth</h3>
-                    <p class="case-meta">2024&ndash;2025. Social strategy and content workflow.</p>
-                    <div class="stats">
-                        <div><span class="stat-value">+2,000</span><span class="stat-label">new followers, a 53% increase</span></div>
-                        <div><span class="stat-value">250K+</span><span class="stat-label">organic views</span></div>
+                        <div class="case-section-head">Recognition</div>
+                        <p class="case-recognition">The investigation won the 2026 Chicago Headline Club Peter Lisagor Award for Best Politics &amp; Government Reporting (Student) and was nominated for a 2026 Chicago/Midwest Emmy in College Student Production: Sports.</p>
                     </div>
-                </div>
-                <div class="case-body">
-                    <section class="case-sec">
-                        <h4>The problem</h4>
-                        <p>The students I talked to were getting their news from short-form video. The DePaulia's Instagram needed to meet them there, with a workflow a rotating student staff could keep running after I left.</p>
-                    </section>
-                    <section class="case-sec">
-                        <h4>What I did</h4>
-                        <ul>
+
+                    <!-- Instagram -->
+                    <div class="aud-detail-panel" id="aud-instagram" role="tabpanel" aria-labelledby="audtab-instagram">
+                        <div class="aud-detail-meta">The DePaulia</div>
+                        <h3 class="aud-detail-title">Instagram growth</h3>
+                        <div class="aud-detail-org">2024&ndash;2025. Social strategy and content workflow.</div>
+
+                        <div class="stat-row">
+                            <div class="stat-card"><span class="stat-value">+2,000</span><span class="stat-label">new followers, a 53% increase</span></div>
+                            <div class="stat-card"><span class="stat-value">250K+</span><span class="stat-label">organic views</span></div>
+                        </div>
+
+                        <div class="case-section-head">The problem</div>
+                        <div class="case-body"><p>The students I talked to were getting their news from short-form video. The DePaulia's Instagram needed to meet them there, with a workflow a rotating student staff could keep running after I left.</p></div>
+
+                        <div class="case-section-head">What I did</div>
+                        <ul class="case-list">
                             <li>Created short-form videos and grid posts for breaking news, explainers and feature stories</li>
                             <li>Adapted stories for platform-specific formats as industry standards changed</li>
                             <li>Built a repeatable content workflow for a student newsroom that outlasted my tenure</li>
                         </ul>
-                    </section>
-                    <section class="case-sec">
-                        <h4>Examples</h4>
+
+                        <div class="case-section-head">Examples</div>
                         <div class="insta-grid">
-                            <a href="https://www.instagram.com/p/DGW78JCOmV1/" target="_blank" rel="noopener"><img src="images/explainergrid.jpg" alt="DePaulia explainer Instagram post" width="400" height="400" loading="lazy"></a>
-                            <a href="https://www.instagram.com/p/DPjQOjyDAo3/" target="_blank" rel="noopener"><img src="images/knowyourrightsgrid.jpg" alt="Know Your Rights Instagram post" width="400" height="400" loading="lazy"></a>
-                            <a href="https://www.instagram.com/p/DCfTi1Ppc2B/" target="_blank" rel="noopener"><img src="images/featuregrid.jpg" alt="DePaulia feature story Instagram post" width="400" height="400" loading="lazy"></a>
-                            <a href="https://www.instagram.com/reel/DE5qkbFJATd/" target="_blank" rel="noopener"><img src="images/reelexamplecta.jpg" alt="Instagram Reel with call to action" width="400" height="400" loading="lazy"></a>
-                            <a href="https://www.instagram.com/reel/C__HRT3P8zy/" target="_blank" rel="noopener"><img src="images/reelexampleprojest.jpg" alt="Instagram Reel project example" width="400" height="400" loading="lazy"></a>
-                            <a href="https://www.instagram.com/reel/C-34HW5PrbS/" target="_blank" rel="noopener"><img src="images/reelexamplednc.jpg" alt="Instagram Reel DNC coverage" width="400" height="400" loading="lazy"></a>
+                            <a href="https://www.instagram.com/p/DGW78JCOmV1/" target="_blank" rel="noopener"><img src="images/explainergrid.jpg" alt="DePaulia explainer Instagram post" loading="lazy"></a>
+                            <a href="https://www.instagram.com/p/DPjQOjyDAo3/" target="_blank" rel="noopener"><img src="images/knowyourrightsgrid.jpg" alt="Know Your Rights Instagram post" loading="lazy"></a>
+                            <a href="https://www.instagram.com/p/DCfTi1Ppc2B/" target="_blank" rel="noopener"><img src="images/featuregrid.jpg" alt="DePaulia feature story Instagram post" loading="lazy"></a>
+                            <a href="https://www.instagram.com/reel/DE5qkbFJATd/" target="_blank" rel="noopener"><img src="images/reelexamplecta.jpg" alt="Instagram Reel with call to action" loading="lazy"></a>
+                            <a href="https://www.instagram.com/reel/C__HRT3P8zy/" target="_blank" rel="noopener"><img src="images/reelexampleprojest.jpg" alt="Instagram Reel project example" loading="lazy"></a>
+                            <a href="https://www.instagram.com/reel/C-34HW5PrbS/" target="_blank" rel="noopener"><img src="images/reelexamplednc.jpg" alt="Instagram Reel DNC coverage" loading="lazy"></a>
                         </div>
-                    </section>
-                </div>
-            </article>
-        </section>
-
-        </div>
-
-        <!-- ══════════════ RESUME ══════════════ -->
-        <div class="view" id="view-resume">
-        <section class="section">
-            <div class="section-head">
-                <h2>Resume</h2>
-                <a class="btn" href="jake-cox-resume.pdf" download>Download resume (PDF)</a>
-            </div>
-
-            <div class="resume-grid">
-                <div>
-                    <h3 class="col-head">Experience</h3>
-                    <div class="jobs">
-                        <article class="job">
-                            <h4 class="job-title">Contract Audience Product Manager</h4>
-                            <p class="job-meta">Michigan Public and The Hechinger Report. Remote. Jun 2026 to present.</p>
-                            <ul>
-                                <li>Support a new audience product from user testing through launch preparation</li>
-                                <li>Run user testing and focus groups, turning feedback into ranked priorities for engineers and editors</li>
-                                <li>Define tracking and reporting needs across streaming, donor, web and email platforms for a station-wide analytics buildout</li>
-                                <li>Write Mailchimp SOPs and a UTM tracking standard for Michigan Public's newsletters</li>
-                                <li>Build, test and send weekday newsletters in Mailchimp and ActiveCampaign, and write Weekly Update subject lines and intros</li>
-                                <li>Lay out and quality-check stories in WordPress before they publish</li>
-                            </ul>
-                        </article>
-                        <article class="job">
-                            <h4 class="job-title">Newsletter Intern</h4>
-                            <p class="job-meta">Block Club Chicago. Chicago, Ill. Apr 2025 to May 2026.</p>
-                            <ul>
-                                <li>Launched and grew a WhatsApp broadcast channel to 3,200+ subscribers in six weeks, delivering verified immigration coverage to communities most affected by federal enforcement; written up by the Knight Foundation, American Journalism Project and Medill Solutions Journalism Hub, cited by Reuters, and presented to the Newspack community</li>
-                                <li>Produced daily newsletters across lists totaling 130,000+ subscribers (3,000 to 90,000 per send), making real-time story selection and placement calls against deadline</li>
-                                <li>Analyzed open rates, CTR and CTOR across daily sends to A/B test subject lines and optimize story hierarchy for engagement lift</li>
-                                <li>Used Chartbeat daily for engagement tracking and story selection</li>
-                                <li>Worked with the revenue team on donor emails built around personal stories and on ad emails sold to advertisers</li>
-                                <li>Reported breaking news and enterprise features across civic, arts, LGBTQ+ and weather beats for a nonprofit hyperlocal newsroom</li>
-                                <li>Worked with editors and reporters to rework editions as coverage priorities shifted during the day</li>
-                            </ul>
-                        </article>
-                        <article class="job">
-                            <h4 class="job-title">Producer and Lead Data Analyst</h4>
-                            <p class="job-meta">DePaul Center for Journalism Integrity and Excellence and NBC5 Chicago. Chicago, Ill. Mar 2025 to Nov 2025.</p>
-                            <ul>
-                                <li>Led data analysis, fact-checking and structural editing on two long-form investigations produced with NBC5 Chicago's I-Team</li>
-                                <li>Built a Python web scraper to extract Illinois GA witness slips, surfacing opposition patterns that powered an investigative report</li>
-                                <li>Developed an interactive news app showing bettors what Illinois' per-wager sports-betting tax could cost them if sportsbooks passed it on</li>
-                                <li>Packaged investigative findings for multi-platform publication and produced vertical video for Facebook, Instagram and YouTube</li>
-                                <li>Both reports won 2026 Chicago Headline Club Peter Lisagor Awards and earned 2026 Chicago/Midwest Emmy nominations; the homeschool report won a Crystal Pillar for public service reporting</li>
-                            </ul>
-                        </article>
-                        <article class="job">
-                            <h4 class="job-title">Digital Managing Editor</h4>
-                            <p class="job-meta">The DePaulia. Chicago, Ill. Mar 2024 to Oct 2025.</p>
-                            <ul>
-                                <li>Grew Instagram followers 53% (+2,000) and drove 250K+ organic views by rebuilding the social strategy around short-form video, platform-native formats and a repeatable content workflow that outlasted my tenure</li>
-                                <li>Directed live breaking news coverage, including a student encampment live blog that won a 2025 Peter Lisagor Award for Deadline Writing in the professional Small Newsroom category</li>
-                                <li>Led a digital staff of 25 across web, social and newsletter, setting editorial priorities and coaching reporters on deadline</li>
-                                <li>Relaunched the paper's newsletter, social and search strategy, including moving the newsletter from Substack to ActiveCampaign; grew newsletter subscribers to nearly 1,000</li>
-                            </ul>
-                        </article>
-                    </div>
-
-                    <div class="col-block projects" id="projects">
-                        <h3 class="col-head">Selected projects</h3>
-                        <div class="entry">
-                            <div class="entry-title">Sports-Betting Tax News App <span class="entry-stack">in HTML and JavaScript</span></div>
-                            <div class="entry-sub">Interactive calculator built to accompany NBC5 Chicago's investigation of Illinois' new per-wager sports-betting tax. <a href="#case-betting">Case study</a>, <a href="https://github.com/jakec04/wagering-tax-app" target="_blank" rel="noopener">repo</a></div>
-                        </div>
-                        <div class="entry">
-                            <div class="entry-title">Illinois General Assembly Web Scraper <span class="entry-stack">in Python and BeautifulSoup</span></div>
-                            <div class="entry-sub">Automated tool collecting public testimony data from the Illinois legislature to measure opposition to a homeschooling regulation bill. The report won a 2026 Peter Lisagor Award for education reporting and a Crystal Pillar for public service reporting at the 2026 Chicago/Midwest Emmy Awards. <a href="https://www.nbcchicago.com/news/local/parents-lawmakers-battle-over-illinois-homeschool-act-what-to-know/3760545/" target="_blank" rel="noopener">Reporting</a>, <a href="https://github.com/jakec04/ILGA_scraper" target="_blank" rel="noopener">scraper</a></div>
-                        </div>
-                        <div class="entry">
-                            <div class="entry-title">Michigan Public Wikidata Record <span class="entry-stack">structured data</span></div>
-                            <div class="entry-sub">Audited and updated the station's Wikidata item (FCC facility IDs, call signs, website qualifiers, Google Knowledge Graph ID) to bring it in line with structured-data best practices. <a href="https://www.wikidata.org/wiki/Q16974093" target="_blank" rel="noopener">Q16974093</a></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="resume-side">
-                    <div class="panel" id="awards" style="--t: var(--green-t)">
-                        <h3>Recognition</h3>
-                        <div class="panel-row">
-                            <strong>Chicago/Midwest Emmy Awards, 2026</strong>
-                            <span>NATAS Chicago/Midwest</span>
-                            <ul>
-                                <li>Crystal Pillar Award, Public Service Reporting</li>
-                                <li><span class="hm">Nomination:</span> College Student Production: Sports</li>
-                            </ul>
-                        </div>
-                        <div class="panel-row">
-                            <strong>Peter Lisagor Awards</strong>
-                            <span>Chicago Headline Club</span>
-                            <ul>
-                                <li>Deadline Writing (Small Newsroom), 2025</li>
-                                <li>Best Education Reporting (Student), 2026</li>
-                                <li>Best Politics &amp; Government Reporting (Student), 2026</li>
-                            </ul>
-                        </div>
-                        <div class="panel-row">
-                            <strong>Associated Collegiate Press</strong>
-                            <ul>
-                                <li>4th Place, Best News Story</li>
-                                <li>6th Place, Best of Show Website</li>
-                                <li><span class="hm">Honorable mention:</span> Breaking News Story</li>
-                                <li><span class="hm">Honorable mention:</span> Best In-Depth News Story</li>
-                                <li><span class="hm">Honorable mention:</span> Social Media Reporting</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <div class="panel" style="--t: var(--yellow-t)">
-                        <h3>Education</h3>
-                        <div class="panel-row">
-                            <strong>DePaul University, B.A. in Journalism (cum laude)</strong>
-                            <p>Minor in English Literature, certificate in Geographic Information Systems. Graduated June 2026. Coursework in data journalism, GIS and spatial analysis, media law and investigative reporting.</p>
-                        </div>
-                        <div class="panel-row">
-                            <strong>DePaul FOIA Fellows Bootcamp</strong>
-                            <p>Public records skills, FOIA strategy, request tracking and follow-up reporting</p>
-                        </div>
-                        <div class="panel-row">
-                            <strong>Professional memberships</strong>
-                            <p>Investigative Reporters and Editors; Chicago Headline Club, SPJ; Online News Association</p>
-                        </div>
-                    </div>
-
-                    <div class="panel" style="--t: var(--blue-t)">
-                        <h3>Skills</h3>
-                        <dl class="skills">
-                            <div><dt>Product management</dt><dd>Roadmaps, scoping, launch tracking, backlog triage, Notion</dd></div>
-                            <div><dt>Working with vendors</dt><dd>Scoping with outside dev shops, QA, go-live, data access reviews</dd></div>
-                            <div><dt>Analytics and measurement</dt><dd>GA4 event design, UTM taxonomy, Chartbeat, Triton, dashboard specs</dd></div>
-                            <div><dt>Audience and lifecycle</dt><dd>Newsletters, Apple News and news aggregators, retention loops, A/B testing</dd></div>
-                            <div><dt>Email and CRM</dt><dd>Mailchimp, HTML email, ESP migration, deliverability, list health</dd></div>
-                            <div><dt>Privacy and consent</dt><dd>CCPA requirements, consent flows, first-party data handling</dd></div>
-                            <div><dt>Programming and web</dt><dd>HTML/CSS, Python, R, GitHub, Apple News Format JSON</dd></div>
-                            <div><dt>Data analysis</dt><dd>Cleaning, visualization, Datawrapper, Flourish</dd></div>
-                            <div><dt>Editorial</dt><dd>Breaking news, enterprise, AP style, FOIA, live updates</dd></div>
-                            <div><dt>GIS and mapping</dt><dd>ArcGIS Pro, Leaflet.js, spatial analysis</dd></div>
-                        </dl>
                     </div>
                 </div>
             </div>
-        </section>
+            <div class="site-footer-full">
+                <span>&copy; 2026 Jake Cox. Available for full-time and contract work.</span>
+                <div class="footer-links">
+                    <a href="mailto:coxja2204@gmail.com">Email</a>
+                    <a href="https://www.linkedin.com/in/jakercox/">LinkedIn</a>
+                    <a href="https://github.com/jakec04">GitHub</a>
+                </div>
+            </div>
         </div>
-    </main>
 
-    <!-- ══════════════ CLOSING ══════════════ -->
-    <footer class="next">
-        <h2>Available for full-time and contract work.</h2>
-        <div class="actions">
-            <a href="mailto:coxja2204@gmail.com" class="btn btn-solid">Email me</a>
-            <a href="jake-cox-resume.pdf" class="btn" download>Download resume (PDF)</a>
-        </div>
-        <div class="footer-row">
-            <span>&copy; 2026 Jake Cox</span>
-            <nav aria-label="Footer">
-                <a href="mailto:coxja2204@gmail.com">Email</a>
-                <a href="https://www.linkedin.com/in/jakercox/">LinkedIn</a>
-                <a href="https://github.com/jakec04">GitHub</a>
-            </nav>
-        </div>
-    </footer>
+    </div>
+    </div>
 </div>
 
 <script>
-    // Views: #home, #work, #resume, or any id inside a view (#case-whatsapp, #reporting).
-    // Old tab-style links (#work/whatsapp, #audience) still land in the right place.
-    const views = document.querySelectorAll('.view');
-    const navLinks = document.querySelectorAll('.topbar [data-view]');
-    const viewIds = { home: 'home', work: 'view-work', resume: 'view-resume' };
+    const tabs = Array.from(document.querySelectorAll('.tab'));
+    const panels = document.querySelectorAll('.panel');
+    const audItems = Array.from(document.querySelectorAll('.aud-item'));
+    const audPanels = document.querySelectorAll('.aud-detail-panel');
 
-    function route() {
-        let [key, sub] = location.hash.replace(/^#/, '').split('/');
-        if (key === 'audience') key = 'work';
-        let target = null;
-        if ((key === 'work') && sub) target = document.getElementById('case-' + sub);
-        else if (key && !viewIds[key]) target = document.getElementById(key);
-
-        const view = target ? target.closest('.view') : document.getElementById(viewIds[key] || 'home');
-        if (!view) return;
-        views.forEach(v => v.classList.toggle('active', v === view));
-        const name = Object.keys(viewIds).find(k => viewIds[k] === view.id);
-        navLinks.forEach(a => a.dataset.view === name ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-
-        if (target && target !== view) requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
-        else requestAnimationFrame(() => window.scrollTo(0, 0));
+    function selectTab(name) {
+        tabs.forEach(t => {
+            const on = t.dataset.panel === name;
+            t.classList.toggle('active', on);
+            t.setAttribute('aria-selected', on);
+            t.tabIndex = on ? 0 : -1;
+        });
+        panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + name));
     }
-    route();
-    window.addEventListener('hashchange', route);
-    setTimeout(() => document.documentElement.classList.add('seen'), 1200);
+
+
+    function selectAud(name) {
+        audItems.forEach(i => {
+            const on = i.dataset.aud === name;
+            i.classList.toggle('selected', on);
+            i.setAttribute('aria-selected', on);
+            i.tabIndex = on ? 0 : -1;
+        });
+        audPanels.forEach(p => p.classList.remove('active'));
+        const current = audItems.find(i => i.dataset.aud === name);
+        if (current) current.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        const target = document.getElementById('aud-' + name);
+        if (target) {
+            target.classList.add('active');
+        }
+    }
+
+    // Hash routing: #home, #resume, #work, #work/<case-study>
+    // '#audience' is kept as a legacy alias for old links.
+    function applyHash() {
+        let [tab, sub] = location.hash.replace(/^#/, '').split('/');
+        if (tab === 'audience') tab = 'work';
+        const name = ['home', 'resume', 'work'].includes(tab) ? tab : 'home';
+        selectTab(name);
+        if (name === 'work' && sub && document.getElementById('aud-' + sub)) {
+            selectAud(sub);
+        }
+    }
+    applyHash();
+    window.addEventListener('hashchange', applyHash);
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            selectTab(tab.dataset.panel);
+            history.replaceState(null, '', '#' + tab.dataset.panel);
+        });
+    });
+
+    audItems.forEach(item => {
+        item.addEventListener('click', () => {
+            selectAud(item.dataset.aud);
+            history.replaceState(null, '', '#work/' + item.dataset.aud);
+        });
+    });
+
+    // In-page links to a case study (home featured card, resume projects)
+    document.querySelectorAll('a[href^="#work/"]').forEach(link => {
+        link.addEventListener('click', e => {
+            e.preventDefault();
+            location.hash = link.getAttribute('href').slice(1);
+        });
+    });
+
+    function addArrowNav(items, prevKey, nextKey) {
+        items.forEach((item, i) => {
+            item.addEventListener('keydown', e => {
+                const step = nextKey.includes(e.key) ? 1 : prevKey.includes(e.key) ? -1 : 0;
+                if (!step) return;
+                e.preventDefault();
+                const next = items[(i + step + items.length) % items.length];
+                next.focus();
+                next.click();
+            });
+        });
+    }
+    addArrowNav(tabs, ['ArrowLeft'], ['ArrowRight']);
+    addArrowNav(audItems, ['ArrowUp', 'ArrowLeft'], ['ArrowDown', 'ArrowRight']);
 </script>
 </body>
 </html>
